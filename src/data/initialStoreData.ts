@@ -47,6 +47,20 @@ export const defaultSections: StoreSection[] = [
     },
   },
   {
+    id: 'sec-direct-catalog',
+    type: 'direct_catalog_cta',
+    name: 'Botón Catálogo Directo',
+    title: 'CATÁLOGO DIRECTO',
+    subtitle: 'Explora todas las prendas disponibles, tallas y precios en una vista rápida sin distracciones.',
+    active: true,
+    order: 4,
+    content: {
+      badgeText: 'ACCESO RÁPIDO',
+      btnText: 'CATÁLOGO DIRECTO',
+      btnLink: '/catalogo',
+    },
+  },
+  {
     id: 'sec-benefits',
     type: 'benefits_bar',
     name: 'Beneficios de compra',

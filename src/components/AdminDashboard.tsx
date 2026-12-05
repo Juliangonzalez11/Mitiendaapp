@@ -141,9 +141,21 @@ const SECTION_TEMPLATES: Record<
     title: 'HECHAS PARA LOS QUE VAN EN SERIO.',
     content: { btnText: 'COMPRAR AHORA', btnLink: '#catalogo-completo', height: 'lg' },
   },
+  direct_catalog_cta: {
+    label: 'Botón Catálogo Directo',
+    hint: 'Franja limpia y visible con botón directo a /catalogo.',
+    name: 'Botón Catálogo Directo',
+    title: 'CATÁLOGO DIRECTO',
+    content: {
+      badgeText: 'ACCESO RÁPIDO',
+      btnText: 'CATÁLOGO DIRECTO',
+      btnLink: '/catalogo',
+    },
+  },
 };
 
 const ADDABLE_SECTIONS: SectionType[] = [
+  'direct_catalog_cta',
   'image_carousel',
   'marquee_strip',
   'featured_products',
@@ -682,6 +694,9 @@ function SectionForm({
       if (t === 'hero_banner' || t === 'collection_banner') {
         Object.assign(content, { badgeText, btnText, btnLink, bgImage, mobileBgImage });
       }
+      if (t === 'direct_catalog_cta') {
+        Object.assign(content, { badgeText, btnText, btnLink });
+      }
       if (t === 'hero_banner') {
         Object.assign(content, { height, align, autoplaySeconds: Number(autoplay) || 6 });
       }
@@ -883,6 +898,25 @@ function SectionForm({
             </div>
           </div>
           <ImageField value={bgImage} onChange={setBgImage} label="Imagen de fondo" />
+        </>
+      )}
+
+      {t === 'direct_catalog_cta' && (
+        <>
+          <div>
+            <label className={labelClass}>Etiqueta superior</label>
+            <input value={badgeText} onChange={(e) => setBadgeText(e.target.value)} className={inputClass} placeholder="ACCESO RÁPIDO" />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className={labelClass}>Texto del botón</label>
+              <input value={btnText} onChange={(e) => setBtnText(e.target.value)} className={inputClass} placeholder="CATÁLOGO DIRECTO" />
+            </div>
+            <div>
+              <label className={labelClass}>Enlace del botón</label>
+              <input value={btnLink} onChange={(e) => setBtnLink(e.target.value)} className={inputClass} placeholder="/catalogo" />
+            </div>
+          </div>
         </>
       )}
 

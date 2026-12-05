@@ -10,7 +10,8 @@ export type SectionType =
   | 'collection_banner'
   | 'all_products'
   | 'image_carousel'
-  | 'marquee_strip';
+  | 'marquee_strip'
+  | 'direct_catalog_cta';
 
 export interface SectionSlide {
   id: string;

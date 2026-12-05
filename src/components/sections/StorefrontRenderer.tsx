@@ -19,6 +19,7 @@ import { CollectionBannerSection } from './CollectionBannerSection';
 import { AllProductsSection } from './AllProductsSection';
 import { ImageCarouselSection } from './ImageCarouselSection';
 import { MarqueeStripSection } from './MarqueeStripSection';
+import { DirectCatalogCtaSection } from './DirectCatalogCtaSection';
 import { ProductQuickView } from '@/components/ProductQuickView';
 
 interface StorefrontRendererProps {
@@ -133,6 +134,9 @@ export function StorefrontRenderer({
 
             case 'marquee_strip':
               return <MarqueeStripSection key={section.id} section={section} settings={settings} />;
+
+            case 'direct_catalog_cta':
+              return <DirectCatalogCtaSection key={section.id} section={section} />;
 
             default:
               return null;
