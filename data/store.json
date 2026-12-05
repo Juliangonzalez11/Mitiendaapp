@@ -1,0 +1,402 @@
+{
+  "settings": {
+    "storeName": "kong stylo",
+    "tagline": "Streetwear & Moda Urbana • Cortes Oversize de Alto Gramaje",
+    "announcement": "ENVÍOS SEGUROS A TODA COLOMBIA • PIDE FÁCIL POR WHATSAPP | ALGODÓN PESADO 240 GSM & CORTES OVERSIZE • UNIDADES LIMITADAS",
+    "whatsappPhone": "3106687851",
+    "whatsappMessage": "Hola! Estuve viendo la tienda Kong sttyles y me gustaría pedir información de una prenda.",
+    "currencySymbol": "$",
+    "currencyLabel": "COP",
+    "location": "COLOMBIA",
+    "contactEmail": "",
+    "instagramUrl": "",
+    "instagramHandle": "@kongsttyles",
+    "tiktokUrl": "",
+    "tiktokHandle": "@kongsttyles",
+    "facebookUrl": "",
+    "facebookHandle": "Kong sttyles",
+    "navHomeLabel": "Inicio",
+    "navStoreLabel": "Tienda",
+    "navCategoriesLabel": "Categorías",
+    "navFeaturedLabel": "Destacadas",
+    "navContactLabel": "Contacto",
+    "virtualStoreBadge": "TIENDA 100% VIRTUAL • SIN PUNTO FÍSICO",
+    "footerHeadline": "MODA COLOMBIANA.\nESTILO QUE PERDURA.",
+    "footerDescription": "Operamos de forma 100% virtual con envíos seguros a toda Colombia. Compra fácil, recibe asesoría de tallas al instante y paga con total confianza.",
+    "footerSocialTitle": "CONECTA CON NOSOTROS",
+    "footerSocialSubtitle": "Síguenos en redes para ver nuevos ingresos, tallas disponibles y promociones.",
+    "footerWhatsappText": "Atención directa por WhatsApp",
+    "footerShippingText": "Colombia • Envíos a todo el país",
+    "footerCopyright": "Todos los derechos reservados.",
+    "watermarkText": "",
+    "logoUrl": "",
+    "catalogAllTabLabel": "",
+    "catalogSearchPlaceholder": "",
+    "catalogViewAllLabel": "",
+    "catalogSortDefaultLabel": "",
+    "catalogEmptyTitle": "",
+    "catalogEmptySubtitle": "",
+    "categoryCtaLabel": "",
+    "productNewBadge": "",
+    "productSoldOutBadge": "",
+    "productQuickAddLabel": "",
+    "productAddToCartLabel": "",
+    "productWhatsappOrderLabel": "",
+    "whatsappFloatLabel": "",
+    "footerTrust1": "",
+    "footerTrust2": "",
+    "footerNavTitle": "",
+    "cardBorderColor": "#0A0A0A",
+    "cardBgColor": "#FFFFFF"
+  },
+  "sections": [
+    {
+      "id": "sec-hero",
+      "type": "hero_banner",
+      "name": "Portada / Slider principal",
+      "title": "ESTILO AUTÉNTICO CON PRESENCIA PROPIA.",
+      "subtitle": "Cortes oversize reales, algodón pesado y gráficos exclusivos diseñados para quienes marcan su propio ritmo.",
+      "active": true,
+      "order": 1,
+      "content": {
+        "badgeText": "COLECCIÓN URBANA • KONG STTYLES",
+        "btnText": "EXPLORAR COLECCIÓN",
+        "btnLink": "#catalogo-completo",
+        "align": "left",
+        "height": "lg",
+        "bgImage": "",
+        "autoplaySeconds": 6
+      }
+    },
+    {
+      "id": "sec-08c6876c",
+      "type": "marquee_strip",
+      "name": "Cinta superior",
+      "title": "CINTA",
+      "subtitle": "",
+      "active": true,
+      "order": 2,
+      "content": {
+        "marqueeText": "KONG STTYLES • ALGODÓN PESADO 240 GSM • CORTE OVERSIZE REAL • ENVÍOS A TODA COLOMBIA • PIDE DIRECTO POR WHATSAPP"
+      }
+    },
+    {
+      "id": "sec-editorial",
+      "type": "editorial_split",
+      "name": "Lookbook & Nueva Colección",
+      "title": "NUEVA\nCOLECCIÓN",
+      "subtitle": "EDICIÓN LIMITADA",
+      "active": true,
+      "order": 3,
+      "content": {
+        "badgeText": "EDICIÓN LIMITADA",
+        "editorialText": "Prendas confeccionadas con gramaje superior, cuellos acanalados firmes y caída amplia. Diseños de tiraje corto pensados para el día a día.",
+        "quoteText": "ACTITUD REAL. SILUETA MODERNA. CALIDAD QUE DURA.",
+        "btnText": "VER COLECCIÓN",
+        "btnLink": "#catalogo-completo",
+        "editorialImage": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/00f966b1-21d0-4e46-b7fa-ddf8d912b13d.jpg",
+        "editorialImages": [
+          "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/00f966b1-21d0-4e46-b7fa-ddf8d912b13d.jpg",
+          "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/1cb6672b-81a0-4da3-b249-e34b04e47bfe.jpg",
+          "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/2af16c9f-a94a-49bd-adc7-fe92bd216f2e.jpg",
+          "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/b2448127-15b6-4eca-badd-676fd4df83c7.jpg",
+          "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/17122e20-729e-48b5-a646-46404c0f311c.png",
+          "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/fe4c43a1-227b-428d-b9df-d4ac6412add7.jpg"
+        ],
+        "autoplaySeconds": 4,
+        "signatureText": "",
+        "bgColor": "#EFECE6"
+      }
+    },
+    {
+      "id": "sec-benefits",
+      "type": "benefits_bar",
+      "name": "Beneficios de compra",
+      "title": "BENEFICIOS",
+      "active": false,
+      "order": 4,
+      "content": {
+        "benefits": [
+          {
+            "icon": "truck",
+            "title": "ENVÍOS NACIONALES",
+            "description": "Despachos seguros a todo el país"
+          },
+          {
+            "icon": "shield",
+            "title": "ALTO GRAMAJE",
+            "description": "Algodón premium y costuras firmes"
+          },
+          {
+            "icon": "message",
+            "title": "ATENCIÓN WHATSAPP",
+            "description": "Compra rápida y asesoría de tallas"
+          },
+          {
+            "icon": "leaf",
+            "title": "GARANTÍA REAL",
+            "description": "Recibes exactamente lo que pides"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-new",
+      "type": "new_arrivals",
+      "name": "Últimos ingresos (opcional)",
+      "title": "ÚLTIMOS INGRESOS",
+      "active": true,
+      "order": 5,
+      "content": {
+        "limit": 4
+      }
+    },
+    {
+      "id": "sec-1e570984",
+      "type": "marquee_strip",
+      "name": "Cinta inferior",
+      "title": "CINTA",
+      "subtitle": "",
+      "active": true,
+      "order": 6,
+      "content": {
+        "marqueeText": "REFERENCIAS LIMITADAS POR TEMPORADA • COMPRA RÁPIDA SIN REGISTROS • ASESORÍA DE TALLAS AL INSTANTE"
+      }
+    },
+    {
+      "id": "sec-catalog",
+      "type": "all_products",
+      "name": "Catálogo completo con filtros",
+      "title": "CATÁLOGO OFICIAL",
+      "subtitle": "Toca cualquier prenda para ampliarla, revisar cada detalle y escoger tu talla.",
+      "active": true,
+      "order": 7,
+      "content": {
+        "bgColor": "#F7F5F0"
+      }
+    },
+    {
+      "id": "sec-categories",
+      "type": "categories_grid",
+      "name": "Categorías con foto (opcional)",
+      "title": "LÍNEAS DISPONIBLES",
+      "active": false,
+      "order": 8,
+      "content": {}
+    },
+    {
+      "id": "sec-027775b8",
+      "type": "categories_grid",
+      "name": "Categorías",
+      "title": "CATEGORÍAS",
+      "subtitle": "",
+      "active": false,
+      "order": 9,
+      "content": {}
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-camisas",
+      "name": "Camisas",
+      "description": "Camisas urbanas, cortes boxy y siluetas oversize en algodón pesado.",
+      "imageUrl": "",
+      "active": true,
+      "order": 1
+    },
+    {
+      "id": "cat-19f7b4e7",
+      "name": "Buzos",
+      "description": "300 gr",
+      "imageUrl": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/ec9f3fd5-36c9-496e-8b99-4f405349b55c.jpg",
+      "active": true,
+      "order": 2
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-5e1d94b0",
+      "name": "Buzo",
+      "description": "",
+      "categoryId": "cat-19f7b4e7",
+      "price": 85000,
+      "stock": 15,
+      "thumbnail": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/9b818c50-0b31-4d47-b57a-cb2dc7a46443.jpg",
+      "images": [
+        "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/9b818c50-0b31-4d47-b57a-cb2dc7a46443.jpg"
+      ],
+      "colors": [
+        "Negro",
+        "Blanco"
+      ],
+      "variants": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "createdAt": "2026-12-05T02:40:45.828Z"
+    },
+    {
+      "id": "prod-kong-noir",
+      "name": "Camisa Oversize Noir 240g",
+      "description": "Corte oversize estructurado en algodón peinado de 240 GSM. Cuello cerrado acanalado reforzado que no pierde su forma y caída pesada ideal para outfits urbanos.",
+      "categoryId": "cat-camisas",
+      "price": 85000,
+      "comparePrice": 98000,
+      "images": [
+        "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/e494df0d-0698-4350-b26d-3e9eeba74800.jpg"
+      ],
+      "thumbnail": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/e494df0d-0698-4350-b26d-3e9eeba74800.jpg",
+      "colors": [
+        "Negro",
+        "Blanco",
+        "Azul Rey"
+      ],
+      "variants": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "stock": 20,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "createdAt": "2026-12-04T01:34:47.420Z"
+    },
+    {
+      "id": "prod-kong-white",
+      "name": "Camisa Essential Pure White",
+      "description": "Esencial urbana en blanco puro de tacto suave y proceso pre-encogido. Hombro caído moderno y costuras limpias para combinar con cualquier prenda.",
+      "categoryId": "cat-camisas",
+      "price": 78000,
+      "images": [
+        "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/403fc67b-76c3-47dd-a63f-79a429334bf5.jpg"
+      ],
+      "thumbnail": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/403fc67b-76c3-47dd-a63f-79a429334bf5.jpg",
+      "colors": [
+        "Blanco",
+        "Negro"
+      ],
+      "variants": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "stock": 18,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "createdAt": "2026-12-04T01:35:02.557Z"
+    },
+    {
+      "id": "prod-kong-graphic",
+      "name": "Camisa Graphic Street Drop",
+      "description": "Referencia de edición limitada con arte gráfico de alta definición resistente al lavado y corte amplio de inspiración streetwear.",
+      "categoryId": "cat-camisas",
+      "price": 92000,
+      "comparePrice": 110000,
+      "images": [
+        "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/a0431267-966a-43fc-910e-01e4c5b43e66.jpg"
+      ],
+      "thumbnail": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/a0431267-966a-43fc-910e-01e4c5b43e66.jpg",
+      "colors": [
+        "Negro",
+        "Rojo"
+      ],
+      "variants": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "stock": 4,
+      "featured": true,
+      "isNew": false,
+      "active": true,
+      "createdAt": "2026-12-04T01:34:55.369Z"
+    },
+    {
+      "id": "prod-kong-royal",
+      "name": "Camisa Boxy Fit Royal Edition",
+      "description": "Silueta boxy contemporánea con tejido fresco de alto gramaje, terminaciones reforzadas y ajuste cómodo para uso diario.",
+      "categoryId": "cat-camisas",
+      "price": 89000,
+      "images": [
+        "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/62ceb881-975c-4415-a779-9357f0fa14bc.jpg"
+      ],
+      "thumbnail": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/62ceb881-975c-4415-a779-9357f0fa14bc.jpg",
+      "colors": [
+        "Azul Rey",
+        "Negro"
+      ],
+      "variants": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "stock": 14,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "createdAt": "2026-12-04T01:35:10.580Z"
+    }
+  ],
+  "banners": [
+    {
+      "id": "ban-slide-2",
+      "title": "ESTILO AUTÉNTICO CON PRESENCIA PROPIA.",
+      "subtitle": "Camisas oversize en algodón pesado y cortes estructurados. Escoge tu talla y pide directo por WhatsApp.",
+      "badge": "COLECCIÓN URBANA • KONG STTYLES",
+      "imageUrl": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/531caed1-223b-42b3-a2ad-fa51377fe1a1.webp",
+      "mobileImageUrl": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/230b7af6-5804-41e2-870a-0612afa343ca.jpg",
+      "btnText": "VER DESTACADAS",
+      "btnLink": "#seccion-destacados",
+      "active": true,
+      "order": 1
+    },
+    {
+      "id": "ban-8c5ea895",
+      "title": "COLECCIÓN LIMITADA LISTA PARA ENVÍO.",
+      "subtitle": "Referencias seleccionadas con despacho inmediato a toda Colombia y atención personalizada.",
+      "badge": "NUEVA TEMPORADA",
+      "imageUrl": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/c227a98a-f2f9-4228-a976-ed36e3349e4b.png",
+      "mobileImageUrl": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/e470c2ae-0187-4e44-8053-68d1534583d9.png",
+      "btnText": "EXPLORAR CATÁLOGO",
+      "btnLink": "#catalogo-completo",
+      "active": true,
+      "order": 2
+    },
+    {
+      "id": "ban-c4e88357",
+      "title": "kckxc",
+      "subtitle": "",
+      "badge": "NUEVA COLECCIÓN",
+      "imageUrl": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/e6941a4d-aa88-44ee-86f8-b484c5a42cae.png",
+      "mobileImageUrl": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/fa8e6143-4500-46c9-90bf-97c64f87b2f9.png",
+      "btnText": "Ver Camisas",
+      "btnLink": "#catalogo-completo",
+      "active": true,
+      "order": 3
+    },
+    {
+      "id": "ban-002f4f60",
+      "title": "l",
+      "subtitle": "",
+      "badge": "NUEVA COLECCIÓN",
+      "imageUrl": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/3b16616d-3b4f-42f1-b1dc-39718af5865d.png",
+      "mobileImageUrl": "https://ufjnhzofhvzsnjfwxycp.supabase.co/storage/v1/object/public/store-media/79616acc-7749-40ba-9e99-398ac47260ce.png",
+      "btnText": "Ver Camisas",
+      "btnLink": "#catalogo-completo",
+      "active": true,
+      "order": 4
+    }
+  ],
+  "collections": []
+}

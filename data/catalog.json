@@ -1,0 +1,71 @@
+{
+  "products": [
+    {
+      "id": "shirt-oversize",
+      "name": "Camiseta Oversize",
+      "description": "Corte holgado, algodón pesado de 220 g. Ideal para estampados grandes.",
+      "price": 1990,
+      "thumbnail": "",
+      "colors": [
+        "#F5F5F2",
+        "#1C1C1E",
+        "#9C4A3A"
+      ],
+      "modelPath": "/mockups/shirt.glb",
+      "designIds": [
+        "design-01",
+        "design-02",
+        "design-03"
+      ],
+      "active": true
+    },
+    {
+      "id": "shirt-regular",
+      "name": "Camiseta Regular",
+      "description": "Corte clásico, algodón suave de 180 g. Cómoda para todos los días.",
+      "price": 1790,
+      "thumbnail": "",
+      "colors": [
+        "#F5F5F2",
+        "#1B263B",
+        "#4A5640"
+      ],
+      "modelPath": "/mockups/shirt.glb",
+      "designIds": [
+        "design-01",
+        "design-04"
+      ],
+      "active": true
+    }
+  ],
+  "designs": [
+    {
+      "id": "design-01",
+      "name": "Sol Naciente",
+      "url": "/designs/design01.svg",
+      "category": "Geométrico",
+      "price": 500
+    },
+    {
+      "id": "design-02",
+      "name": "Montañas",
+      "url": "/designs/design02.svg",
+      "category": "Naturaleza",
+      "price": 500
+    },
+    {
+      "id": "design-03",
+      "name": "Onda Retro",
+      "url": "/designs/design03.svg",
+      "category": "Retro",
+      "price": 500
+    },
+    {
+      "id": "design-04",
+      "name": "Diamante",
+      "url": "/designs/design04.svg",
+      "category": "Geométrico",
+      "price": 500
+    }
+  ]
+}
