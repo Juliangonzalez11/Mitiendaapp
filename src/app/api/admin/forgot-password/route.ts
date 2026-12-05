@@ -74,13 +74,18 @@ export async function POST(req: Request) {
     rec && rec.reset > now ? { ...rec, count: rec.count + 1 } : { count: 1, reset: now + 10 * 60_000 }
   );
 
-  const res = NextResponse.json({ ok: true });
-  res.cookies.set(OTP_COOKIE, await createOtpToken(code, RECOVERY_EMAIL), {
-    httpOnly: true,
-    sameSite: 'strict',
-    secure: new URL(req.url).protocol === 'https:' || req.headers.get('x-forwarded-proto') === 'https',
-    path: '/',
-    maxAge: 600,
-  });
-  return res;
+  try {
+    const res = NextResponse.json({ ok: true });
+    res.cookies.set(OTP_COOKIE, await createOtpToken(code, RECOVERY_EMAIL), {
+      httpOnly: true,
+      sameSite: 'strict',
+      secure: new URL(req.url).protocol === 'https:' || req.headers.get('x-forwarded-proto') === 'https',
+      path: '/',
+      maxAge: 600,
+    });
+    return res;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Error generando token de verificación';
+    return NextResponse.json({ error: msg }, { status: 500 });
+  }
 }

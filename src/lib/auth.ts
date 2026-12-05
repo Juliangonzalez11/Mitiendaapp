@@ -9,8 +9,8 @@ export const SESSION_MAX_AGE = 60 * 60 * 8; // 8 horas
 const enc = new TextEncoder();
 
 function secret(): string {
-  const s = process.env.ADMIN_SESSION_SECRET;
-  if (!s || s.length < 16) throw new Error('Falta ADMIN_SESSION_SECRET en .env.local');
+  const s = process.env.ADMIN_SESSION_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!s || s.length < 16) throw new Error('Falta ADMIN_SESSION_SECRET en las variables de entorno');
   return s;
 }
 
