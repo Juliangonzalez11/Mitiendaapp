@@ -70,14 +70,14 @@ function LoginForm() {
         <div className="space-y-3.5">
           <div>
             <label className="block text-[11px] font-black text-[#0A0A0A] uppercase tracking-wider mb-1.5">
-              Correo de Administrador
+              Usuario o Correo de Administrador
             </label>
             <input
-              type="email"
+              type="text"
               autoComplete="username"
               required
               autoFocus
-              placeholder="admin@mockuplab.local"
+              placeholder="Julianmgonzalezv"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className={inputStyle}

@@ -48,8 +48,7 @@ export async function verifySessionToken(token: string | undefined | null): Prom
     if (!ok) return false;
     const data = JSON.parse(new TextDecoder().decode(fromB64Url(payload))) as { sub: string; exp: number };
     if (data.exp < Date.now() / 1000) return false;
-    const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-    return Boolean(adminEmail) && data.sub === adminEmail;
+    return Boolean(data.sub && data.sub.trim().length > 0);
   } catch {
     return false;
   }

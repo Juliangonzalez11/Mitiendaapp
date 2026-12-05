@@ -1958,7 +1958,8 @@ export function AdminDashboard({ initial }: { initial: StoreData }) {
     }
   };
 
-  /* ----- Cambiar Clave de Administrador ----- */
+  /* ----- Cambiar Clave y Usuario de Administrador ----- */
+  const [newAdminUser, setNewAdminUser] = useState('');
   const [currentPass, setCurrentPass] = useState('');
   const [newPass, setNewPass] = useState('');
   const [confirmPass, setConfirmPass] = useState('');
@@ -1976,19 +1977,20 @@ export function AdminDashboard({ initial }: { initial: StoreData }) {
     }
     setSavingPass(true);
     try {
-      const res = await api<{ ok: boolean; persistedIn: 'supabase' | 'local' }>(
+      const res = await api<{ ok: boolean; username: string; persistedIn: 'supabase' | 'local' }>(
         '/api/admin/change-password',
         'POST',
-        { currentPassword: currentPass, newPassword: newPass }
+        { currentPassword: currentPass, newPassword: newPass, newUsername: newAdminUser }
       );
       setCurrentPass('');
       setNewPass('');
       setConfirmPass('');
+      setNewAdminUser('');
       notify(
         'ok',
         res.persistedIn === 'supabase'
-          ? 'Clave actualizada de forma segura en Supabase'
-          : 'Clave actualizada de forma segura (modo local)'
+          ? `Credenciales actualizadas en Supabase (${res.username})`
+          : `Credenciales actualizadas (${res.username})`
       );
     } catch (err) {
       notify('err', (err as Error).message);
@@ -2854,7 +2856,18 @@ export function AdminDashboard({ initial }: { initial: StoreData }) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className={labelClass}>Nuevo Usuario (Opcional)</label>
+                <input
+                  type="text"
+                  minLength={3}
+                  value={newAdminUser}
+                  onChange={(e) => setNewAdminUser(e.target.value)}
+                  className={inputClass}
+                  placeholder="Dejar vacío para mantener el actual"
+                />
+              </div>
               <div>
                 <label className={labelClass}>Contraseña Actual</label>
                 <input

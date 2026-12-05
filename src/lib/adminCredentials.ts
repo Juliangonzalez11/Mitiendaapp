@@ -49,44 +49,50 @@ export async function getStoredAdminCredential(): Promise<AdminCredentialRecord 
   return null;
 }
 
-export async function verifyAdminLogin(email: string, password: string): Promise<boolean> {
-  const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  const envPass = process.env.ADMIN_PASSWORD;
-  if (!envEmail || !envPass) return false;
+export async function verifyAdminLogin(username: string, password: string): Promise<string | null> {
+  const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase() || '';
+  const envPass = process.env.ADMIN_PASSWORD || '';
 
   const stored = await getStoredAdminCredential();
-  const targetEmail = stored?.email || envEmail;
-  const emailOk = await safeEqual(email.trim().toLowerCase(), targetEmail);
-  if (!emailOk) return false;
+  const targetUser = stored?.email || envEmail;
+  if (!targetUser) return null;
+
+  const userOk = await safeEqual(username.trim().toLowerCase(), targetUser);
+  if (!userOk) return null;
 
   if (stored?.passwordHash) {
-    return verifyPassword(password, stored.passwordHash);
+    const ok = await verifyPassword(password, stored.passwordHash);
+    return ok ? targetUser : null;
   }
-  return safeEqual(password, envPass);
+
+  if (!envPass) return null;
+  const ok = await safeEqual(password, envPass);
+  return ok ? targetUser : null;
 }
 
 export async function updateAdminPassword(
   currentPassword: string,
-  newPassword: string
-): Promise<{ ok: true; persistedIn: 'supabase' | 'local' }> {
-  const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  if (!envEmail) {
+  newPassword: string,
+  newUsername?: string
+): Promise<{ ok: true; username: string; persistedIn: 'supabase' | 'local' }> {
+  const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase() || '';
+  const stored = await getStoredAdminCredential();
+  const activeUser = stored?.email || envEmail;
+  if (!activeUser) {
     throw new Error('ADMIN_EMAIL no está configurado en el servidor.');
   }
 
-  const stored = await getStoredAdminCredential();
-  const activeEmail = stored?.email || envEmail;
-
-  const currentOk = await verifyAdminLogin(activeEmail, currentPassword);
-  if (!currentOk) {
+  const verifiedUser = await verifyAdminLogin(activeUser, currentPassword);
+  if (!verifiedUser) {
     throw new Error('La contraseña actual no es correcta.');
   }
 
+  const nextUser = newUsername?.trim().toLowerCase() || activeUser;
+  if (nextUser.length < 3) {
+    throw new Error('El usuario debe tener al menos 3 caracteres.');
+  }
   if (newPassword.length < 8) {
     throw new Error('La nueva contraseña debe tener al menos 8 caracteres.');
-  }
-  if (newPassword === currentPassword) {
-    throw new Error('La nueva contraseña debe ser diferente a la actual.');
   }
 
   const passwordHash = await hashPassword(newPassword);
@@ -96,25 +102,25 @@ export async function updateAdminPassword(
     const { error } = await supabaseAdmin.from('admin_credentials').upsert(
       {
         id: 'primary',
-        email: activeEmail,
+        email: nextUser,
         password_hash: passwordHash,
         updated_at: updatedAt,
       },
       { onConflict: 'id' }
     );
     if (error) {
-      throw new Error(`No se pudo guardar la clave en Supabase: ${error.message}`);
+      throw new Error(`No se pudo guardar en Supabase: ${error.message}`);
     }
-    return { ok: true, persistedIn: 'supabase' };
+    return { ok: true, username: nextUser, persistedIn: 'supabase' };
   }
 
   await fs.mkdir(path.dirname(ADMIN_AUTH_FILE), { recursive: true });
   const tmp = `${ADMIN_AUTH_FILE}.${process.pid}.${Date.now()}.tmp`;
   await fs.writeFile(
     tmp,
-    JSON.stringify({ email: activeEmail, passwordHash, updatedAt }, null, 2),
+    JSON.stringify({ email: nextUser, passwordHash, updatedAt }, null, 2),
     'utf8'
   );
   await fs.rename(tmp, ADMIN_AUTH_FILE);
-  return { ok: true, persistedIn: 'local' };
+  return { ok: true, username: nextUser, persistedIn: 'local' };
 }

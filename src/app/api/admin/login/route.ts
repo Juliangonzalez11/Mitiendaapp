@@ -14,21 +14,15 @@ export async function POST(req: Request) {
   }
 
   const body = (await req.json().catch(() => null)) as { email?: string; password?: string } | null;
-  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD;
-  if (!adminEmail || !adminPassword) {
-    return NextResponse.json({ error: 'Admin no configurado en el servidor (.env.local).' }, { status: 500 });
-  }
-
-  const ok = await verifyAdminLogin(body?.email ?? '', body?.password ?? '');
-  if (!ok) {
+  const authenticatedUser = await verifyAdminLogin(body?.email ?? '', body?.password ?? '');
+  if (!authenticatedUser) {
     attempts.set(ip, rec && rec.reset > now ? { ...rec, count: rec.count + 1 } : { count: 1, reset: now + 10 * 60_000 });
     return NextResponse.json({ error: 'Credenciales incorrectas.' }, { status: 401 });
   }
 
   attempts.delete(ip);
   const res = NextResponse.json({ ok: true });
-  res.cookies.set(SESSION_COOKIE, await createSessionToken(adminEmail), {
+  res.cookies.set(SESSION_COOKIE, await createSessionToken(authenticatedUser), {
     httpOnly: true,
     sameSite: 'strict',
     secure: new URL(req.url).protocol === 'https:' || req.headers.get('x-forwarded-proto') === 'https',
