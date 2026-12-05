@@ -6,7 +6,11 @@ import { SESSION_COOKIE, verifySessionToken } from '@/lib/auth';
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isApi = pathname.startsWith('/api/admin');
-  const isPublic = pathname === '/admin/login' || pathname === '/api/admin/login';
+  const isPublic =
+    pathname === '/admin/login' ||
+    pathname === '/api/admin/login' ||
+    pathname === '/api/admin/forgot-password' ||
+    pathname === '/api/admin/reset-password';
   if (isPublic) return NextResponse.next();
 
   const ok = await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);

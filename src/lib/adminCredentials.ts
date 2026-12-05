@@ -124,3 +124,49 @@ export async function updateAdminPassword(
   await fs.rename(tmp, ADMIN_AUTH_FILE);
   return { ok: true, username: nextUser, persistedIn: 'local' };
 }
+
+export async function setAdminPasswordDirect(
+  newPassword: string,
+  newUsername?: string
+): Promise<{ ok: true; username: string; persistedIn: 'supabase' | 'local' }> {
+  const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase() || '';
+  const stored = await getStoredAdminCredential();
+  const activeUser = stored?.email || envEmail || 'julianmgonzalezv';
+
+  const nextUser = newUsername?.trim().toLowerCase() || activeUser;
+  if (nextUser.length < 3) {
+    throw new Error('El usuario debe tener al menos 3 caracteres.');
+  }
+  if (newPassword.length < 8) {
+    throw new Error('La nueva contraseña debe tener al menos 8 caracteres.');
+  }
+
+  const passwordHash = await hashPassword(newPassword);
+  const updatedAt = new Date().toISOString();
+
+  if (isSupabaseConfigured && supabaseAdmin) {
+    const { error } = await supabaseAdmin.from('admin_credentials').upsert(
+      {
+        id: 'primary',
+        email: nextUser,
+        password_hash: passwordHash,
+        updated_at: updatedAt,
+      },
+      { onConflict: 'id' }
+    );
+    if (error) {
+      throw new Error(`No se pudo guardar en Supabase: ${error.message}`);
+    }
+    return { ok: true, username: nextUser, persistedIn: 'supabase' };
+  }
+
+  await fs.mkdir(path.dirname(ADMIN_AUTH_FILE), { recursive: true });
+  const tmp = `${ADMIN_AUTH_FILE}.${process.pid}.${Date.now()}.tmp`;
+  await fs.writeFile(
+    tmp,
+    JSON.stringify({ email: nextUser, passwordHash, updatedAt }, null, 2),
+    'utf8'
+  );
+  await fs.rename(tmp, ADMIN_AUTH_FILE);
+  return { ok: true, username: nextUser, persistedIn: 'local' };
+}

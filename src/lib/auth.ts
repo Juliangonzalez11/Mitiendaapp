@@ -117,3 +117,53 @@ export async function verifyPassword(password: string, stored: string): Promise<
     return false;
   }
 }
+
+export const OTP_COOKIE = 'admin_reset_otp';
+
+export async function createOtpToken(code: string, targetEmail: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', enc.encode(`${code}:${targetEmail.toLowerCase()}`));
+  const payload = toB64Url(
+    enc.encode(
+      JSON.stringify({
+        h: toB64Url(digest),
+        to: targetEmail.toLowerCase(),
+        exp: Math.floor(Date.now() / 1000) + 600, // 10 minutos
+      })
+    )
+  );
+  const sig = await crypto.subtle.sign('HMAC', await hmacKey('sign'), enc.encode(payload));
+  return `${payload}.${toB64Url(sig)}`;
+}
+
+export async function verifyOtpToken(
+  token: string | undefined | null,
+  code: string,
+  targetEmail: string
+): Promise<boolean> {
+  if (!token) return false;
+  const [payload, sig] = token.split('.');
+  if (!payload || !sig) return false;
+  try {
+    const ok = await crypto.subtle.verify(
+      'HMAC',
+      await hmacKey('verify'),
+      fromB64Url(sig) as BufferSource,
+      enc.encode(payload)
+    );
+    if (!ok) return false;
+    const data = JSON.parse(new TextDecoder().decode(fromB64Url(payload))) as {
+      h: string;
+      to: string;
+      exp: number;
+    };
+    if (data.exp < Date.now() / 1000) return false;
+    if (data.to !== targetEmail.toLowerCase()) return false;
+    const digest = await crypto.subtle.digest(
+      'SHA-256',
+      enc.encode(`${code.trim()}:${targetEmail.toLowerCase()}`)
+    );
+    return safeEqual(toB64Url(digest), data.h);
+  } catch {
+    return false;
+  }
+}

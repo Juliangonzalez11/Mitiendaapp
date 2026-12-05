@@ -2,21 +2,21 @@ import { NextResponse } from 'next/server';
 import { SESSION_COOKIE, SESSION_MAX_AGE, createSessionToken } from '@/lib/auth';
 import { verifyAdminLogin } from '@/lib/adminCredentials';
 
-// Freno básico contra fuerza bruta: 5 intentos fallidos por IP cada 10 minutos.
+// Freno básico contra fuerza bruta: 10 intentos fallidos por IP cada 5 minutos.
 const attempts = new Map<string, { count: number; reset: number }>();
 
 export async function POST(req: Request) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
   const now = Date.now();
   const rec = attempts.get(ip);
-  if (rec && rec.reset > now && rec.count >= 5) {
+  if (rec && rec.reset > now && rec.count >= 10) {
     return NextResponse.json({ error: 'Demasiados intentos. Espera unos minutos.' }, { status: 429 });
   }
 
   const body = (await req.json().catch(() => null)) as { email?: string; password?: string } | null;
   const authenticatedUser = await verifyAdminLogin(body?.email ?? '', body?.password ?? '');
   if (!authenticatedUser) {
-    attempts.set(ip, rec && rec.reset > now ? { ...rec, count: rec.count + 1 } : { count: 1, reset: now + 10 * 60_000 });
+    attempts.set(ip, rec && rec.reset > now ? { ...rec, count: rec.count + 1 } : { count: 1, reset: now + 5 * 60_000 });
     return NextResponse.json({ error: 'Credenciales incorrectas.' }, { status: 401 });
   }
 
