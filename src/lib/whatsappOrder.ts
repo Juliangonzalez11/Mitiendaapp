@@ -1,11 +1,20 @@
 import { CartItem, StoreProduct, StoreSettings, formatCurrency } from '@/types/store';
 
 export function cleanWhatsAppPhone(phone?: string): string {
-  return (phone || '').replace(/[^0-9]/g, '');
+  const digits = (phone || '').replace(/[^0-9]/g, '');
+  // Si es celular de Colombia de 10 dígitos (empieza por 3), agregar indicativo 57 automáticamente
+  if (digits.length === 10 && digits.startsWith('3')) {
+    return `57${digits}`;
+  }
+  return digits;
 }
 
 export function isValidWhatsAppPhone(phone?: string): boolean {
-  return cleanWhatsAppPhone(phone).length >= 10;
+  const normalized = cleanWhatsAppPhone(phone);
+  if (normalized.startsWith('57')) {
+    return normalized.length === 12;
+  }
+  return normalized.length >= 10 && normalized.length <= 15;
 }
 
 export function resolveAbsoluteImageUrl(imageUrl?: string, origin?: string): string {
