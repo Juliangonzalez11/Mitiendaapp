@@ -193,6 +193,10 @@ export function parseProductInput(input: unknown, categoryIds: Set<string>): Omi
 
   const price = sanitizeNumber(obj.price, 'Precio', 0);
   const comparePrice = obj.comparePrice ? sanitizeNumber(obj.comparePrice, 'Precio promocional', 0) : undefined;
+  const promoEnabled = obj.promoEnabled !== false;
+  if (promoEnabled && comparePrice && comparePrice <= price) {
+    throw new StoreError('El precio anterior debe ser mayor al precio actual de venta');
+  }
   const stock = typeof obj.stock !== 'undefined' ? sanitizeNumber(obj.stock, 'Stock', 0) : 0;
 
   const thumbnail = typeof obj.thumbnail === 'string' ? obj.thumbnail.trim() : '';
@@ -211,6 +215,7 @@ export function parseProductInput(input: unknown, categoryIds: Set<string>): Omi
     categoryId,
     price,
     comparePrice,
+    promoEnabled,
     stock,
     thumbnail: thumbnail || images[0] || '',
     images: images.length > 0 ? images : thumbnail ? [thumbnail] : [],

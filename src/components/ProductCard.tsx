@@ -5,6 +5,7 @@ import { ArrowRight, Plus, Shirt } from 'lucide-react';
 import { StoreProduct, StoreSettings, formatCurrency } from '@/types/store';
 import { useCart } from '@/context/CartContext';
 import { isDarkHex } from '@/lib/sectionTheme';
+import { getPromoPricing } from '@/lib/whatsappOrder';
 
 export const ProductCard: React.FC<{
   product: StoreProduct;
@@ -20,10 +21,7 @@ export const ProductCard: React.FC<{
   const primaryImage = gallery[0] || '';
   const secondaryImage = gallery[1] || '';
 
-  const hasDiscount = Boolean(product.comparePrice && product.comparePrice > product.price);
-  const discountPct = hasDiscount
-    ? Math.round(((product.comparePrice! - product.price) / product.comparePrice!) * 100)
-    : 0;
+  const { isPromoActive, comparePrice, badgeText } = getPromoPricing(product, settings);
 
   const quickAdd = (e: React.MouseEvent, size?: string) => {
     e.stopPropagation();
@@ -88,9 +86,9 @@ export const ProductCard: React.FC<{
 
         {/* Badges */}
         <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 flex flex-col gap-1 items-start">
-          {hasDiscount && (
-            <span className="px-2 py-0.5 sm:py-1 bg-[#0A0A0A] text-[#FFFFFF] text-[9px] font-bold tracking-widest uppercase">
-              -{discountPct}%
+          {isPromoActive && badgeText && (
+            <span className="px-2 py-0.5 sm:py-1 bg-[#B91C1C] text-[#FFFFFF] text-[9px] font-bold tracking-widest uppercase">
+              {badgeText}
             </span>
           )}
           {product.isNew && (
@@ -162,10 +160,10 @@ export const ProductCard: React.FC<{
         <div className="min-w-0">
           <h3 className="text-xs font-bold sm:font-semibold leading-snug line-clamp-2">{product.name}</h3>
           <p className="mt-1 text-xs flex items-baseline gap-2 flex-wrap">
-            <span className="font-extrabold sm:font-bold">{formatCurrency(product.price, currencySymbol)}</span>
-            {hasDiscount && (
+            <span className="font-black text-[13px] sm:text-sm">{formatCurrency(product.price, currencySymbol)}</span>
+            {isPromoActive && comparePrice && (
               <span className="text-[11px] line-through opacity-55">
-                {formatCurrency(product.comparePrice!, currencySymbol)}
+                {formatCurrency(comparePrice, currencySymbol)}
               </span>
             )}
           </p>

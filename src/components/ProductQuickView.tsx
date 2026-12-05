@@ -19,6 +19,7 @@ import {
 import { StoreProduct, StoreSettings, formatCurrency } from '@/types/store';
 import { useCart } from '@/context/CartContext';
 import { resolveColorHex } from '@/lib/colorMap';
+import { buildSingleProductWhatsAppUrl, getPromoPricing } from '@/lib/whatsappOrder';
 
 interface ProductQuickViewProps {
   product: StoreProduct | null;
@@ -91,10 +92,7 @@ export function ProductQuickView({
 
   if (!product) return null;
 
-  const hasDiscount = Boolean(product.comparePrice && product.comparePrice > product.price);
-  const discountPct = hasDiscount
-    ? Math.round(((product.comparePrice! - product.price) / product.comparePrice!) * 100)
-    : 0;
+  const { isPromoActive, comparePrice, savings, badgeText } = getPromoPricing(product, settings);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -144,17 +142,18 @@ export function ProductQuickView({
   };
 
   const handleDirectWhatsApp = () => {
-    let msg = `Hola! Me interesa esta prenda de *${storeName}*:\n\n`;
-    msg += `*${product.name}*\n`;
-    msg += `Precio unitario: ${formatCurrency(product.price, currencySymbol)}\n`;
-    if (selectedVariant) msg += `Talla / Variante: *${selectedVariant}*\n`;
-    if (selectedColor) msg += `Color: *${selectedColor}*\n`;
-    msg += `Cantidad: *${quantity}*\n`;
-    msg += `Total: *${formatCurrency(product.price * quantity, currencySymbol)}*\n`;
-    msg += `\n¿Tienen disponibilidad para envío?`;
-
-    const cleanNumber = whatsappPhone.replace(/[^0-9]/g, '');
-    const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(msg)}`;
+    const activePhone = settings?.whatsappPhone || whatsappPhone;
+    const activeStoreName = settings?.storeName || storeName;
+    const url = buildSingleProductWhatsAppUrl({
+      whatsappPhone: activePhone,
+      storeName: activeStoreName,
+      currencySymbol,
+      product,
+      selectedColor,
+      selectedVariant,
+      quantity,
+      imageUrl: currentImage,
+    });
     window.open(url, '_blank');
   };
 
@@ -253,9 +252,9 @@ export function ProductQuickView({
 
                 {/* Top Left Editorial Discount Badge */}
                 <div className="flex absolute top-3 left-3 z-10 flex-col gap-1.5 pointer-events-none">
-                  {hasDiscount && (
-                    <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] bg-[#0A0A0A] text-[#FFFFFF]">
-                      {discountPct > 0 ? `-${discountPct}%` : 'OFERTA'}
+                  {isPromoActive && badgeText && (
+                    <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] bg-[#B91C1C] text-[#FFFFFF]">
+                      {badgeText}
                     </span>
                   )}
                 </div>
@@ -391,14 +390,19 @@ export function ProductQuickView({
 
                 {/* Price */}
                 <div className="flex items-center justify-between gap-2 flex-wrap pb-4 border-b border-[#0A0A0A]/10">
-                  <div className="flex items-baseline gap-3">
+                  <div className="flex items-baseline gap-3 flex-wrap">
                     <span className="text-2xl sm:text-3xl font-black tracking-tight text-[#0A0A0A]">
                       {formatCurrency(product.price, currencySymbol)}
                     </span>
-                    {hasDiscount && (
-                      <span className="text-sm text-[#0A0A0A]/45 line-through font-semibold">
-                        {formatCurrency(product.comparePrice!, currencySymbol)}
-                      </span>
+                    {isPromoActive && comparePrice && (
+                      <>
+                        <span className="text-sm text-[#0A0A0A]/45 line-through font-semibold">
+                          {formatCurrency(comparePrice, currencySymbol)}
+                        </span>
+                        <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#B91C1C]">
+                          Ahorras {formatCurrency(savings, currencySymbol)}
+                        </span>
+                      </>
                     )}
                   </div>
                   {product.stock > 0 && (

@@ -54,6 +54,13 @@ export async function PUT(req: Request) {
         whatsappFloatLabel: sanitizeText(body.whatsappFloatLabel, 'Botón flotante WhatsApp', 30, false),
         cardBgColor: sanitizeText(body.cardBgColor, 'Color fondo tarjetas', 30, false),
         cardBorderColor: sanitizeText(body.cardBorderColor, 'Color recuadro tarjetas', 30, false),
+        // Promociones globales
+        promoDefaultIncrement:
+          typeof body.promoDefaultIncrement === 'number' && Number.isFinite(body.promoDefaultIncrement)
+            ? Math.max(0, Math.min(500000, Math.round(body.promoDefaultIncrement)))
+            : store.settings.promoDefaultIncrement ?? 35000,
+        promoBadgeStyle: body.promoBadgeStyle === 'offer' ? 'offer' : 'percent',
+        promoBadgeLabel: sanitizeText(body.promoBadgeLabel, 'Etiqueta oferta', 25, false) || 'OFERTA',
         // Footer y tienda virtual
         virtualStoreBadge: sanitizeText(body.virtualStoreBadge, 'Etiqueta tienda virtual', 120, false),
         footerTrust1: sanitizeText(body.footerTrust1, 'Garantía 1', 80, false),

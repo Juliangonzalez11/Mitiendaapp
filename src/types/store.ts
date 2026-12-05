@@ -79,6 +79,7 @@ export interface StoreProduct {
   categoryName?: string;
   price: number; // Precio actual
   comparePrice?: number; // Precio anterior / tachado opcional
+  promoEnabled?: boolean; // Activar/desactivar visualización promocional por producto
   images: string[];
   thumbnail: string;
   colors?: string[]; // Colores opcionales
@@ -152,6 +153,10 @@ export interface StoreSettings {
   whatsappFloatLabel?: string;
   cardBgColor?: string;
   cardBorderColor?: string;
+  // Configuración global de promociones
+  promoDefaultIncrement?: number;
+  promoBadgeStyle?: 'percent' | 'offer';
+  promoBadgeLabel?: string;
   // Textos editables del Footer y Tienda Virtual
   footerHeadline?: string;
   footerDescription?: string;

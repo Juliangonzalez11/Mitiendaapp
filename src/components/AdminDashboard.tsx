@@ -41,6 +41,7 @@ import {
 } from '@/types/store';
 import { resolveColorHex } from '@/lib/colorMap';
 import { SECTION_COLOR_PRESETS } from '@/lib/sectionTheme';
+import { isValidWhatsAppPhone } from '@/lib/whatsappOrder';
 
 type AdminModule =
   | 'inicio'
@@ -1074,11 +1075,15 @@ function SectionForm({
 function ProductForm({
   initial,
   categories,
+  defaultPromoIncrement = 35000,
+  currencySymbol = '$',
   onSave,
   onClose,
 }: {
   initial: StoreProduct | null;
   categories: ProductCategory[];
+  defaultPromoIncrement?: number;
+  currencySymbol?: string;
   onSave: (p: Omit<StoreProduct, 'id'>, id?: string) => Promise<void>;
   onClose: () => void;
 }) {
@@ -1093,6 +1098,8 @@ function ProductForm({
   const [comparePrice, setComparePrice] = useState(
     initial?.comparePrice ? String(initial.comparePrice) : ''
   );
+  const [promoEnabled, setPromoEnabled] = useState<boolean>(initial?.promoEnabled ?? true);
+  const [autoPromo, setAutoPromo] = useState<boolean>(false);
   const [stock, setStock] = useState(initial ? String(initial.stock) : '15');
   const [images, setImages] = useState<string[]>(initialImages);
 
@@ -1146,6 +1153,10 @@ function ProductForm({
       ? Number(comparePrice.replace(/[^0-9]/g, ''))
       : undefined;
 
+    if (promoEnabled && cleanComparePrice !== undefined && cleanComparePrice <= cleanPrice) {
+      return setError('El precio anterior debe ser mayor que el precio actual de venta.');
+    }
+
     if (!categoryId) return setError('Selecciona una categoría');
 
     setSaving(true);
@@ -1159,6 +1170,7 @@ function ProductForm({
           categoryId,
           price: cleanPrice,
           comparePrice: cleanComparePrice,
+          promoEnabled,
           stock: Math.max(0, Number(stock) || 0),
           thumbnail: images[0] || '',
           images,
@@ -1218,30 +1230,116 @@ function ProductForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label className={labelClass}>Precio de Venta</label>
-          <input
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            required
-            className={inputClass}
-            placeholder="Ej: 85000"
-          />
+      <div className="p-4 rounded-2xl bg-[#F8F8F8] border border-[#E5E5E5] space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label className={labelClass}>Precio de Venta Actual</label>
+            <input
+              value={price}
+              onChange={(e) => {
+                const next = e.target.value;
+                setPrice(next);
+                if (autoPromo) {
+                  const num = Number(next.replace(/[^0-9]/g, ''));
+                  if (Number.isFinite(num) && num > 0) {
+                    setComparePrice(String(num + defaultPromoIncrement));
+                  }
+                }
+              }}
+              required
+              className={inputClass}
+              placeholder="Ej: 85000"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <label className="block text-xs font-black text-[#0A0A0A] uppercase tracking-wide">
+                Precio Anterior
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  const num = Number(price.replace(/[^0-9]/g, ''));
+                  if (Number.isFinite(num) && num > 0) {
+                    setComparePrice(String(num + defaultPromoIncrement));
+                    setPromoEnabled(true);
+                  }
+                }}
+                className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 bg-[#0A0A0A] text-[#FFFFFF] hover:bg-[#262626] rounded-md cursor-pointer"
+              >
+                Auto (+{formatCurrency(defaultPromoIncrement, currencySymbol)})
+              </button>
+            </div>
+            <input
+              value={comparePrice}
+              onChange={(e) => {
+                setAutoPromo(false);
+                setComparePrice(e.target.value);
+              }}
+              className={inputClass}
+              placeholder={`Ej: ${Number(price.replace(/[^0-9]/g, '') || 85000) + defaultPromoIncrement}`}
+            />
+          </div>
         </div>
 
-        <div>
-          <label className={labelClass}>
-            Precio Anterior{' '}
-            <span className="font-semibold text-[#262626] lowercase">(opcional para oferta)</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label className="inline-flex items-center gap-2 text-xs font-bold text-[#0A0A0A] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={promoEnabled}
+              onChange={(e) => setPromoEnabled(e.target.checked)}
+              className="w-4 h-4 accent-[#0A0A0A]"
+            />
+            <span>Mostrar precio promocional en tienda</span>
           </label>
-          <input
-            value={comparePrice}
-            onChange={(e) => setComparePrice(e.target.value)}
-            className={inputClass}
-            placeholder="Ej: 100000"
-          />
+
+          <label className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#404040] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={autoPromo}
+              onChange={(e) => {
+                const checked = e.target.checked;
+                setAutoPromo(checked);
+                if (checked) {
+                  const num = Number(price.replace(/[^0-9]/g, ''));
+                  if (Number.isFinite(num) && num > 0) {
+                    setComparePrice(String(num + defaultPromoIncrement));
+                  }
+                }
+              }}
+              className="w-3.5 h-3.5 accent-[#0A0A0A]"
+            />
+            <span>Recalcular precio anterior al cambiar precio</span>
+          </label>
         </div>
+
+        {(() => {
+          const pNum = Number(price.replace(/[^0-9]/g, '')) || 0;
+          const cNum = Number(comparePrice.replace(/[^0-9]/g, '')) || 0;
+          if (!promoEnabled || !cNum) return null;
+          if (cNum <= pNum) {
+            return (
+              <p className="text-[11px] font-bold text-[#B91C1C]">
+                El precio anterior debe ser mayor al precio actual para mostrar oferta.
+              </p>
+            );
+          }
+          const diff = cNum - pNum;
+          const pct = Math.round((diff / cNum) * 100);
+          return (
+            <div className="flex items-center justify-between gap-2 text-[11px] bg-[#FFFFFF] border border-[#E5E5E5] rounded-xl px-3 py-2">
+              <span className="font-bold text-[#0A0A0A]">
+                Vista previa: <span className="font-black">{formatCurrency(pNum, currencySymbol)}</span>{' '}
+                <span className="line-through opacity-50">{formatCurrency(cNum, currencySymbol)}</span>
+              </span>
+              <span className={`font-black ${pct > 65 ? 'text-[#B91C1C]' : 'text-[#059669]'}`}>
+                Ahorro {formatCurrency(diff, currencySymbol)} (-{pct}%)
+                {pct > 65 ? ' • Descuento muy alto' : ''}
+              </span>
+            </div>
+          );
+        })()}
       </div>
 
       <div>
@@ -2068,6 +2166,22 @@ export function AdminDashboard({ initial }: { initial: StoreData }) {
         })}
       </div>
 
+      {/* Advertencia si WhatsApp no está configurado correctamente */}
+      {!isValidWhatsAppPhone(store.settings.whatsappPhone) && (
+        <div className="p-4 rounded-2xl bg-[#FFF1F2] border-2 border-[#E11D48] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-xs sm:text-sm font-bold text-[#9F1239]">
+            ⚠ Atención: El número de WhatsApp global está incompleto o inválido ({store.settings.whatsappPhone || 'vacío'}). Los botones de pedido no funcionarán bien hasta que lo configures.
+          </p>
+          <button
+            type="button"
+            onClick={() => setActiveModule('configuracion')}
+            className="px-4 py-2 bg-[#E11D48] text-[#FFFFFF] text-xs font-black rounded-xl shrink-0 cursor-pointer"
+          >
+            Configurar WhatsApp
+          </button>
+        </div>
+      )}
+
       {/* MODULE 1: INICIO */}
       {activeModule === 'inicio' && (
         <div className="space-y-6">
@@ -2742,6 +2856,85 @@ export function AdminDashboard({ initial }: { initial: StoreData }) {
                   }
                   className={inputClass}
                   placeholder="Hola! Quiero hacer un pedido en Kong sttyles."
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Card de Configuración Global de Precios Promocionales */}
+          <div className="bg-[#FFFFFF] rounded-3xl border border-[#D4D4D4] p-6 sm:p-7 shadow-xs space-y-4">
+            <div>
+              <h3 className="font-black uppercase tracking-tight text-base text-[#0A0A0A]">
+                Precios Promocionales Globales
+              </h3>
+              <p className="text-xs text-[#404040]">
+                Define el incremento sugerido (ej. $30.000 a $40.000 COP) para calcular precios anteriores y el estilo discreto de la etiqueta en toda la tienda.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className={labelClass}>Incremento Sugerido (COP)</label>
+                <input
+                  type="number"
+                  min={0}
+                  step={1000}
+                  value={settingsForm.promoDefaultIncrement ?? 35000}
+                  onChange={(e) =>
+                    setSettingsForm({
+                      ...settingsForm,
+                      promoDefaultIncrement: Math.max(0, Number(e.target.value) || 0),
+                    })
+                  }
+                  className={inputClass}
+                  placeholder="35000"
+                />
+                <div className="flex items-center gap-1.5 mt-2">
+                  {[30000, 35000, 40000].map((val) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() =>
+                        setSettingsForm({ ...settingsForm, promoDefaultIncrement: val })
+                      }
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-black border cursor-pointer ${
+                        (settingsForm.promoDefaultIncrement ?? 35000) === val
+                          ? 'bg-[#0A0A0A] text-[#FFFFFF] border-[#0A0A0A]'
+                          : 'bg-[#F4F4F4] text-[#0A0A0A] border-[#D4D4D4]'
+                      }`}
+                    >
+                      +{formatCurrency(val, settingsForm.currencySymbol)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className={labelClass}>Estilo de Etiqueta</label>
+                <select
+                  value={settingsForm.promoBadgeStyle || 'percent'}
+                  onChange={(e) =>
+                    setSettingsForm({
+                      ...settingsForm,
+                      promoBadgeStyle: e.target.value === 'offer' ? 'offer' : 'percent',
+                    })
+                  }
+                  className={inputClass}
+                >
+                  <option value="percent">Porcentaje discreto (ej: -29%)</option>
+                  <option value="offer">Texto fijo (ej: OFERTA)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className={labelClass}>Texto Etiqueta Oferta</label>
+                <input
+                  value={settingsForm.promoBadgeLabel || ''}
+                  onChange={(e) =>
+                    setSettingsForm({ ...settingsForm, promoBadgeLabel: e.target.value })
+                  }
+                  className={inputClass}
+                  placeholder="OFERTA"
                 />
               </div>
             </div>
@@ -3674,6 +3867,8 @@ export function AdminDashboard({ initial }: { initial: StoreData }) {
           <ProductForm
             initial={editingProduct === 'new' ? null : editingProduct}
             categories={store.categories}
+            defaultPromoIncrement={store.settings.promoDefaultIncrement ?? 35000}
+            currencySymbol={store.settings.currencySymbol}
             onSave={saveProduct}
             onClose={() => setEditingProduct(null)}
           />

@@ -5,6 +5,7 @@ import { X, Trash2, ShoppingBag, Plus, Minus, ArrowRight, MessageCircle } from '
 import { useCart } from '@/context/CartContext';
 import { formatCurrency } from '@/types/store';
 import { resolveColorHex } from '@/lib/colorMap';
+import { buildCartWhatsAppUrl } from '@/lib/whatsappOrder';
 
 export function CartDrawer({
   whatsappPhone: initialPhone = '573001234567',
@@ -33,27 +34,13 @@ export function CartDrawer({
 
   const checkoutWhatsApp = () => {
     if (items.length === 0) return;
-
-    let msg = `🛒 *NUEVO PEDIDO — ${storeName.toUpperCase()}*\n\n`;
-    items.forEach((item, index) => {
-      msg += `*${index + 1}. ${item.productName}*\n`;
-      if (item.selectedVariant) {
-        msg += `   • Talla/Variante: *${item.selectedVariant}*\n`;
-      }
-      if (item.selectedColor) {
-        msg += `   • Color: *${item.selectedColor}*\n`;
-      }
-      msg += `   • Cantidad: ${item.quantity}\n`;
-      msg += `   • Precio Unit: ${formatCurrency(item.price, symbol)}\n`;
-      msg += `   • Subtotal: ${formatCurrency(item.price * item.quantity, symbol)}\n\n`;
+    const url = buildCartWhatsAppUrl({
+      whatsappPhone: phone,
+      storeName,
+      currencySymbol: symbol,
+      items,
+      totalPrice,
     });
-
-    msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
-    msg += `💰 *TOTAL DEL PEDIDO: ${formatCurrency(totalPrice, symbol)}*\n\n`;
-    msg += `Hola! Me gustaría confirmar disponibilidad y coordinar el envío de mi pedido.`;
-
-    const cleanNumber = phone.replace(/[^0-9]/g, '');
-    const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank');
   };
 
