@@ -12,6 +12,7 @@ export function AllProductsSection({
   categories,
   currencySymbol = '$',
   settings,
+  showDescription = false,
   onOpenQuickView,
   activeCategoryId = 'all',
   onSelectCategory,
@@ -21,6 +22,7 @@ export function AllProductsSection({
   categories: ProductCategory[];
   currencySymbol?: string;
   settings?: StoreSettings;
+  showDescription?: boolean;
   onOpenQuickView?: (product: StoreProduct) => void;
   activeCategoryId?: string;
   onSelectCategory?: (id: string) => void;
@@ -157,6 +159,7 @@ export function AllProductsSection({
                 product={product}
                 currencySymbol={currencySymbol}
                 settings={settings}
+                showDescription={showDescription}
                 onOpenQuickView={onOpenQuickView}
               />
             ))}

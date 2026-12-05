@@ -11,8 +11,9 @@ export const ProductCard: React.FC<{
   product: StoreProduct;
   currencySymbol?: string;
   settings?: StoreSettings;
+  showDescription?: boolean;
   onOpenQuickView?: (product: StoreProduct) => void;
-}> = ({ product, currencySymbol = '$', settings, onOpenQuickView }) => {
+}> = ({ product, currencySymbol = '$', settings, showDescription = false, onOpenQuickView }) => {
   const [hovered, setHovered] = useState(false);
   const [addedLabel, setAddedLabel] = useState('');
   const { addItem } = useCart();
@@ -159,6 +160,11 @@ export const ProductCard: React.FC<{
       <div className={`flex items-start justify-between gap-2 pt-2.5 sm:pt-3 ${showBorder || hasCardBg ? 'px-1 pb-1' : ''}`}>
         <div className="min-w-0">
           <h3 className="text-xs font-bold sm:font-semibold leading-snug line-clamp-2">{product.name}</h3>
+          {showDescription && product.description && (
+            <p className="mt-1 text-[11px] opacity-65 leading-snug line-clamp-2">
+              {product.description}
+            </p>
+          )}
           <p className="mt-1 text-xs flex items-baseline gap-2 flex-wrap">
             <span className="font-black text-[13px] sm:text-sm">{formatCurrency(product.price, currencySymbol)}</span>
             {isPromoActive && comparePrice && (
