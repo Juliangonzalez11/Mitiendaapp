@@ -58,7 +58,7 @@ function LoginForm() {
 
     if (res?.ok) {
       setOtpSent(true);
-      setRecoverMsg(`Código de 6 dígitos enviado a ${data.sentTo || 'maurorpte324@gmail.com'}.`);
+      setRecoverMsg('Código de 6 dígitos enviado al correo autorizado del administrador.');
     } else {
       setError(data.error ?? 'No se pudo enviar el código de verificación.');
     }
@@ -206,8 +206,7 @@ function LoginForm() {
             </div>
             <h1 className="text-lg font-black uppercase tracking-tight">Cambiar Clave por Correo</h1>
             <p className="text-xs text-[#404040] leading-relaxed">
-              Enviaremos un código de verificación de 6 dígitos únicamente a{' '}
-              <strong className="text-[#0A0A0A]">maurorpte324@gmail.com</strong>.
+              Enviaremos un código de verificación de 6 dígitos únicamente al correo autorizado del administrador.
             </p>
           </div>
 

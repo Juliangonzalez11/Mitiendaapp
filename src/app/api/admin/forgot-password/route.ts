@@ -22,7 +22,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error:
-          'Falta configurar RESEND_API_KEY en Vercel para enviar códigos al correo maurorpte324@gmail.com.',
+          'Falta configurar RESEND_API_KEY en las variables de entorno del servidor.',
       },
       { status: 500 }
     );
@@ -74,7 +74,7 @@ export async function POST(req: Request) {
     rec && rec.reset > now ? { ...rec, count: rec.count + 1 } : { count: 1, reset: now + 10 * 60_000 }
   );
 
-  const res = NextResponse.json({ ok: true, sentTo: RECOVERY_EMAIL });
+  const res = NextResponse.json({ ok: true });
   res.cookies.set(OTP_COOKIE, await createOtpToken(code, RECOVERY_EMAIL), {
     httpOnly: true,
     sameSite: 'strict',
